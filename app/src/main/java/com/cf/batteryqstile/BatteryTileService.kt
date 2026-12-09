@@ -14,7 +14,8 @@ import androidx.core.content.ContextCompat
 
 // Заголовок плитки берётся из строк и на лету не собирается из процента:
 // на OxygenOS смена заголовка выкидывает плитку из шторки.
-// Процент и знак зарядки живут только в подписи. На зарядке вместо % стоит ϟ.
+// Процент и знак зарядки живут только в подписи. Между числом и знаком один пробел.
+// На зарядке вместо % стоит ϟ.
 // У каждой ступени своё имя значка. Один ресурс на все уровни оболочка запоминает.
 class BatteryTileService : TileService() {
 
@@ -74,13 +75,17 @@ class BatteryTileService : TileService() {
         val charging = snapshot.plugged
 
         tile.label = getString(R.string.tile_label)
-        tile.subtitle = if (charging) "${snapshot.level}ϟ" else "${snapshot.level}%"
+        tile.subtitle = if (charging) "${snapshot.level} ϟ" else "${snapshot.level} %"
         tile.state = if (charging) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.icon = android.graphics.drawable.Icon.createWithResource(
             this,
             iconFor(snapshot.level, charging)
         )
-        tile.contentDescription = "${getString(R.string.tile_label)} ${snapshot.level}%"
+        tile.contentDescription = if (charging) {
+            "${getString(R.string.tile_label)} ${snapshot.level} ϟ"
+        } else {
+            "${getString(R.string.tile_label)} ${snapshot.level} %"
+        }
         tile.updateTile()
     }
 

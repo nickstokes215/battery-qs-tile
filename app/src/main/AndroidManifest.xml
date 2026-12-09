@@ -8,7 +8,7 @@
     <application
         android:allowBackup="false"
         android:icon="@drawable/bat_100"
-        android:label="@string/tile_label"
+        android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.NoDisplay">
 

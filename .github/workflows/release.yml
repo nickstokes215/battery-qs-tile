@@ -101,7 +101,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
-          name: Батарея [${{ steps.ver.outputs.version }}]
+          name: Battery QS Tile [${{ steps.ver.outputs.version }}]
           files: battery-qs-tile_${{ steps.ver.outputs.version }}.apk
           fail_on_unmatched_files: true
           make_latest: true
