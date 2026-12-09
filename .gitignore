@@ -1,0 +1,17 @@
+# Сборка, черновики и ключи. В репозиторий не класть.
+.gradle/
+**/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+keystore/
+*.iml
+.idea/
+.DS_Store
+captures/
+*.apk
+*.ap_
+*.dex
+# Запасной пакет без номера. На витрину он так не называется: номер приклеивает выкладка.
+!dist/battery-qs-tile.apk
