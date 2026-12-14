@@ -1,4 +1,4 @@
-package com.cf.batteryqstile
+package ru.nickstokes215.batteryqs
 
 import android.app.Activity
 import android.content.Intent

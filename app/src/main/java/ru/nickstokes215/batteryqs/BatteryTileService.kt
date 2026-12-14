@@ -1,4 +1,4 @@
-package com.cf.batteryqstile
+package ru.nickstokes215.batteryqs
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver

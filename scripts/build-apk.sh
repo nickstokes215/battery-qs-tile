@@ -34,7 +34,8 @@ if [ ! -f "$BATTERY_QS_KEYSTORE" ]; then
   exit 1
 fi
 
-ALIAS="${BATTERY_QS_KEY_ALIAS:-androiddebugkey}"
+# Псевдоним записи в ключе автора. Другой — только через BATTERY_QS_KEY_ALIAS.
+ALIAS="${BATTERY_QS_KEY_ALIAS:-nickstokes215}"
 KEY_PASS="${BATTERY_QS_KEY_PASS:-$BATTERY_QS_STORE_PASS}"
 # Временный файл для Gradle. В git он не входит. При обрыве сборки пароль не остаётся лежать.
 trap 'rm -f keystore.properties' EXIT
